@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audio Cleanup &mdash Free Local TTS &amp; Audio Cleanup Guide</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <p class="site-title">Free Local TTS &amp; Audio Cleanup Guide</p>
+    <p class="site-tagline">Beginner-friendly offline voice and audio tools for Linux and Windows &mdash; by Asdale Dynamics, LLC</p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="piper.html">Piper TTS</a>
+      <a href="espeak.html">eSpeak NG</a>
+      <a href="cleanup.html" class="active">Audio Cleanup</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>Audio Cleanup with Audacity</h1>
+
+  <p>Audacity is a free, open-source audio editor. Use it to clean up recordings, remove background hum and hiss, even out the volume, and export clean MP3 files. Everything runs on your computer, so your recordings stay private.</p>
+
+  <h2>Install Audacity</h2>
+  <p><strong>Linux (Debian/Ubuntu):</strong></p>
+  <pre><code>sudo apt update
+sudo apt install audacity</code></pre>
+  <p><strong>Windows:</strong> download the installer from audacityteam.org and follow the prompts.</p>
+
+  <h2>Cleanup workflow</h2>
+  <ol>
+    <li><strong>Import:</strong> choose <strong>File &gt; Open</strong> and open your WAV or audio file.</li>
+    <li><strong>Capture the noise profile:</strong> select a few seconds of background-only noise, then choose <strong>Effect &gt; Noise Removal and Repair &gt; Noise Reduction &gt; Get Noise Profile</strong>.</li>
+    <li><strong>Reduce noise:</strong> choose <strong>Select &gt; All</strong>, then <strong>Effect &gt; Noise Removal and Repair &gt; Noise Reduction</strong>, and click <strong>Apply</strong>.</li>
+    <li><strong>Normalize volume:</strong> choose <strong>Select &gt; All</strong>, then <strong>Effect &gt; Volume and Compression &gt; Normalize</strong>, set peak amplitude to -1.0 dB, and click <strong>Apply</strong>.</li>
+    <li><strong>Export MP3:</strong> choose <strong>File &gt; Export &gt; Export as MP3</strong>, name the file, and save.</li>
+  </ol>
+
+  <h2>Tips for better recordings</h2>
+  <ul>
+    <li>Record in a quiet room with windows closed.</li>
+    <li>Keep the microphone six to twelve inches from your mouth.</li>
+    <li>Make a short test recording before recording a long document.</li>
+  </ul>
+
+  <p><a href="index.html">&larr; Back to guide home</a></p>
+
+  <footer>
+    <p>&copy; 2026 Asdale Dynamics, LLC. MIT License.</p>
+  </footer>
+</main>
+</body>
+</html>

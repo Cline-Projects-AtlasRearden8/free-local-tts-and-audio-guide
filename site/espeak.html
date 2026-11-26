@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eSpeak NG &mdash Free Local TTS &amp; Audio Cleanup Guide</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <p class="site-title">Free Local TTS &amp; Audio Cleanup Guide</p>
+    <p class="site-tagline">Beginner-friendly offline voice and audio tools for Linux and Windows &mdash; by Asdale Dynamics, LLC</p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="piper.html">Piper TTS</a>
+      <a href="espeak.html" class="active">eSpeak NG</a>
+      <a href="cleanup.html">Audio Cleanup</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>eSpeak NG: Fast, Compact Offline Speech</h1>
+
+  <p>eSpeak NG is a free, open-source text-to-speech synthesizer. It reads text and speaks it through your computer's speakers, or saves it to a WAV audio file. The voice sounds more robotic than Piper, but eSpeak NG starts almost instantly, uses very little disk space, and runs well on older computers.</p>
+
+  <h2>Install on Linux</h2>
+  <pre><code>sudo apt update
+sudo apt install espeak-ng
+espeak-ng --version</code></pre>
+  <p>On Fedora, use <code>sudo dnf install espeak-ng</code> instead.</p>
+
+  <h2>Install on Windows</h2>
+  <p>Download the eSpeak NG release from GitHub, run the installer or extract the zip to <code>C:\Program Files\eSpeak NG</code>, then confirm it works:</p>
+  <pre><code>espeak-ng --version</code></pre>
+
+  <h2>Speak and save audio</h2>
+  <pre><code># Speak through your speakers
+espeak-ng "Hello, this is eSpeak NG speaking offline."
+
+# Save to a WAV file
+espeak-ng -w announcement.wav "This announcement was created entirely offline."
+
+# Read a text file into audio
+espeak-ng -f notes.txt -w notes.wav</code></pre>
+  <p>Flags: <code>-w</code> names the output WAV file; <code>-f</code> reads from a text file.</p>
+
+  <h2>Adjust voice, speed, and pitch</h2>
+  <pre><code># List available voices
+espeak-ng --voices
+
+# Use a different voice
+espeak-ng -v english "Hello in a different voice."
+
+# Change speed (words per minute)
+espeak-ng -s 120 "This is spoken slowly."
+espeak-ng -s 250 "This is spoken quickly."
+
+# Change pitch (0 to 99)
+espeak-ng -p 20 "This is a low voice."
+espeak-ng -p 70 "This is a high voice."</code></pre>
+
+  <h2>Convert WAV to MP3</h2>
+  <p>eSpeak NG produces WAV files. To make a smaller MP3, open the WAV in <a href="cleanup.html">Audacity</a> and export as MP3.</p>
+
+  <p><a href="cleanup.html">Next: clean up audio with Audacity &rarr;</a></p>
+
+  <footer>
+    <p>&copy; 2026 Asdale Dynamics, LLC. MIT License.</p>
+  </footer>
+</main>
+</body>
+</html>

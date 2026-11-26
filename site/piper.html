@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piper TTS &mdash Free Local TTS &amp; Audio Cleanup Guide</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <p class="site-title">Free Local TTS &amp; Audio Cleanup Guide</p>
+    <p class="site-tagline">Beginner-friendly offline voice and audio tools for Linux and Windows &mdash; by Asdale Dynamics, LLC</p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="piper.html" class="active">Piper TTS</a>
+      <a href="espeak.html">eSpeak NG</a>
+      <a href="cleanup.html">Audio Cleanup</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>Piper TTS: Natural-Sounding Offline Speech</h1>
+
+  <p>Piper is a free, open-source text-to-speech system that runs entirely on your computer. It reads a text file and produces an audio file using a voice model you download once. Because the voice model lives on your machine, Piper works without an internet connection after setup, and your text is never sent to a remote server.</p>
+
+  <h2>Install Piper on Linux</h2>
+  <p>Open a terminal and run these commands one at a time:</p>
+  <pre><code># Create a folder for your audio tools
+mkdir -p ~/tts-tools/piper
+cd ~/tts-tools/piper
+
+# Download the Piper binary for Linux
+curl -LO https://github.com/rhasspy/piper/releases/latest/download/piper-linux-x86_64
+
+# Make it executable
+chmod +x piper-linux-x86_64
+
+# Check that it runs
+./piper-linux-x86_64 --help</code></pre>
+  <p>If the last command prints usage information, Piper is installed correctly.</p>
+
+  <h3>Download a voice model</h3>
+  <p>Piper needs a voice model to speak. Download both the <code>.onnx</code> voice file and the <code>.onnx.json</code> description file for the same voice:</p>
+  <pre><code>cd ~/tts-tools/piper
+curl -LO https://github.com/rhasspy/piper/releases/latest/download/en_US-lessac-medium.onnx
+curl -LO https://github.com/rhasspy/piper/releases/latest/download/en_US-lessac-medium.onnx.json</code></pre>
+
+  <h3>Test Piper</h3>
+  <pre><code>echo "Hello, this is Piper running offline on my computer." > test.txt
+./piper-linux-x86_64 -m en_US-lessac-medium.onnx -f test.txt -w test.wav</code></pre>
+  <p>Flags: <code>-m</code> is the voice model, <code>-f</code> is the input text file, <code>-w</code> is the output WAV file. Play <code>test.wav</code> with your media player to hear the voice.</p>
+
+  <h2>Install Piper on Windows</h2>
+  <ol>
+    <li>Download <code>piper-windows-x86_64.zip</code> from the Piper GitHub releases page.</li>
+    <li>Extract it to a folder such as <code>C:\tts-tools\piper</code>.</li>
+    <li>In the same folder, download the voice model files:</li>
+  </ol>
+  <pre><code>curl -LO https://github.com/rhasspy/piper/releases/latest/download/en_US-lessac-medium.onnx
+curl -LO https://github.com/rhasspy/piper/releases/latest/download/en_US-lessac-medium.onnx.json</code></pre>
+  <ol start="4">
+    <li>Open PowerShell in the Piper folder and create a text file:</li>
+  </ol>
+  <pre><code>"Hello, this is Piper running offline on my computer." | Out-File -FilePath test.txt -Encoding utf8
+.\piper.exe -m en_US-lessac-medium.onnx -f test.txt -w test.wav</code></pre>
+  <p>Double-click <code>test.wav</code> to play it.</p>
+
+  <h2>Convert a longer document</h2>
+  <pre><code>./piper-linux-x86_64 -m en_US-lessac-medium.onnx -f my-chapter.txt -w my-chapter.wav</code></pre>
+  <p>The output is a WAV file. To make a smaller MP3, convert it in <a href="cleanup.html">Audacity</a>.</p>
+
+  <h2>Troubleshooting</h2>
+  <ul>
+    <li><strong>Command not found:</strong> make sure you are in the Piper folder or use the full path to <code>piper</code> or <code>piper.exe</code>.</li>
+    <li><strong>Voice sounds strange:</strong> confirm you downloaded both the <code>.onnx</code> and <code>.onnx.json</code> files for the same voice.</li>
+  </ul>
+
+  <p><a href="cleanup.html">Next: clean up audio with Audacity &rarr;</a></p>
+
+  <footer>
+    <p>&copy; 2026 Asdale Dynamics, LLC. MIT License.</p>
+  </footer>
+</main>
+</body>
+</html>
