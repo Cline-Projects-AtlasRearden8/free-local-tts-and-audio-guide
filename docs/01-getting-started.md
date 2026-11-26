@@ -62,6 +62,15 @@ Each section lists what you need to install, the exact commands to run, and how 
 
 No programming, command-line, or audio-engineering background is required. Every command is written out so you can copy and paste it.
 
+### Read the docs on the command line
+
+```bash
+cat docs/01-getting-started.md
+cat docs/02-piper-tts.md
+cat docs/03-espeak-ng.md
+cat docs/04-audio-cleanup.md
+```
+
 ## Where to go next
 
 Start with [Piper TTS](02-piper-tts.md) if you want the most natural-sounding offline voice, or [eSpeak NG](03-espeak-ng.md) if you want the fastest setup. When you have audio files ready to polish, jump to [Audio Cleanup with Audacity](04-audio-cleanup.md).

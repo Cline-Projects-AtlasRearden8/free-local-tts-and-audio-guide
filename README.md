@@ -1,15 +1,29 @@
 # Free Local TTS and Audio Cleanup Guide
 
-A beginner-friendly guide to free offline text-to-speech and audio cleanup tools on Linux and Windows. Turn text into spoken audio and clean up recordings entirely on your own computer, with no cloud accounts, no API keys, and no monthly fees.
+A beginner-friendly guide to free offline text-to-speech and audio cleanup tools on Linux and Windows. Turn text into spoken audio and clean up recordings entirely on your own computer — no cloud accounts, no API keys, no monthly fees, and nothing leaves your machine.
 
 Published by **Asdale Dynamics, LLC** — beginner-friendly AI education, books, and practical tools. Plain English, step by step, never condescending.
 
 ## What is inside
 
-- `docs/` — Markdown manuals: getting started, Piper TTS, eSpeak NG, and audio cleanup with Audacity
-- `site/` — a static HTML version of the guide you can open in any browser or host anywhere
-- `tests/` — automated offline tests that verify the guide structure and links
-- `LICENSE` — MIT License
+| Path | What it is |
+|------|------------|
+| `docs/01-getting-started.md` | Why offline audio tools matter and how to use this guide |
+| `docs/02-piper-tts.md` | Install and use Piper TTS (natural-sounding offline voice) on Linux and Windows |
+| `docs/03-espeak-ng.md` | Install and use eSpeak NG (fast, compact offline speech) on Linux and Windows |
+| `docs/04-audio-cleanup.md` | Clean up recordings and export MP3 files with Audacity |
+| `site/` | Static HTML mirror of the whole guide; open `site/index.html` in any browser |
+| `tests/test_guide.py` | Offline pytest suite that verifies docs, links, LICENSE, and README |
+| `LICENSE` | MIT License |
+| `idea.md` | Idea validation for this project (VERDICT: BUILD) |
+
+## Tools covered
+
+| Tool | What it does | Best for | Platforms |
+|------|-------------|----------|-----------|
+| [Piper TTS](docs/02-piper-tts.md) | Converts text to natural-sounding speech using a local voice model | Audiobook-style narration, long documents | Linux, Windows |
+| [eSpeak NG](docs/03-espeak-ng.md) | Converts text to speech quickly with a compact robotic voice | Fast previews, older computers, simple announcements | Linux, Windows |
+| [Audacity](docs/04-audio-cleanup.md) | Edits and cleans up audio recordings; exports MP3 | Removing background noise, normalizing volume | Linux, Windows |
 
 ## Usage
 
@@ -29,7 +43,7 @@ cat docs/03-espeak-ng.md
 cat docs/04-audio-cleanup.md
 ```
 
-Or open the HTML site in your browser:
+Or open the HTML site in any browser:
 
 ```bash
 # Linux
@@ -42,35 +56,49 @@ open site/index.html
 ii site/index.html
 ```
 
-Generate offline speech with Piper (Linux example):
+### Quick example: generate speech offline with Piper (Linux)
 
 ```bash
 mkdir -p ~/tts-tools/piper && cd ~/tts-tools/piper
 curl -LO https://github.com/rhasspy/piper/releases/latest/download/piper-linux-x86_64
 chmod +x piper-linux-x86_64
+./piper-linux-x86_64 --help
+
 curl -LO https://github.com/rhasspy/piper/releases/latest/download/en_US-lessac-medium.onnx
 curl -LO https://github.com/rhasspy/piper/releases/latest/download/en_US-lessac-medium.onnx.json
+
 echo "Hello, this is Piper running offline on my computer." > test.txt
 ./piper-linux-x86_64 -m en_US-lessac-medium.onnx -f test.txt -w test.wav
 ```
 
-Clean up audio with Audacity: install Audacity, open your WAV file, capture a noise profile, apply noise reduction, normalize volume, and export as MP3. See `docs/04-audio-cleanup.md` for the step-by-step workflow.
+Play `test.wav` with any media player. The Windows install steps are in `docs/02-piper-tts.md`.
+
+### Quick example: clean up audio with Audacity
+
+1. Open your WAV file in Audacity (**File > Open**).
+2. Select a few seconds of background-only noise, then choose **Effect > Noise Removal and Repair > Noise Reduction > Get Noise Profile**.
+3. Choose **Select > All**, apply the same Noise Reduction effect again, then **Edit > Undo** if voices sound muffled.
+4. Choose **Select > All**, then **Effect > Volume and Compression > Normalize**, set peak amplitude to -1.0 dB, and click **Apply**.
+5. Choose **File > Export > Export as MP3** and save.
+
+Full steps: `docs/04-audio-cleanup.md`. On some Linux builds, MP3 export requires the `libmp3lame` package; exporting as WAV works without it.
 
 ## Run the automated tests
+
+The test suite needs only Python 3 and pytest. It runs fully offline and checks that all docs and site files exist, local links resolve, the docs have enough content, no stubs or template content remain, the README has a Usage section and credits Asdale Dynamics, LLC, and the LICENSE contains the exact copyright line.
 
 ```bash
 # Requires Python 3 and pytest
 pytest
 ```
 
-Tests verify that all docs exist, the guide contains enough content, local links between docs work, the README has a Usage section, and the LICENSE contains the correct copyright line.
+Expected result: 15 passed, 0 failed.
 
-## Docs
+## Requirements
 
-1. [docs/01-getting-started.md](docs/01-getting-started.md) — why offline audio tools matter and how to use this guide
-2. [docs/02-piper-tts.md](docs/02-piper-tts.md) — install and use Piper TTS on Linux and Windows
-3. [docs/03-espeak-ng.md](docs/03-espeak-ng.md) — install and use eSpeak NG on Linux and Windows
-4. [docs/04-audio-cleanup.md](docs/04-audio-cleanup.md) — clean up recordings and export MP3 with Audacity
+- The guide itself needs nothing but a computer running Linux or Windows.
+- Voice models (Piper) and installers (eSpeak NG, Audacity) are downloaded once, then everything works offline.
+- To run `pytest`: Python 3 and the `pytest` package.
 
 ## License
 

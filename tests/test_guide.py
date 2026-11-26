@@ -35,6 +35,9 @@ PLACEHOLDER_PATTERNS = [
     re.compile(r"<insert.*>", re.IGNORECASE),
 ]
 
+VOID_TAGS = {"br", "hr", "img", "meta", "link", "input", "source", "track", "wbr"}
+TAG_RE = re.compile(r"<\s*/?\s*([A-Za-z][A-Za-z0-9]*)\b[^>]*>")
+
 
 def read(path: Path) -> str:
     return path.read_text(encoding="utf-8")
@@ -137,6 +140,62 @@ def test_html_links_resolve():
             assert target_path.is_file(), (
                 f"Broken link in {name}: {target} does not exist"
             )
+
+
+# ---------------------------------------------------------------------------
+# Deeper content and markup tests
+# ---------------------------------------------------------------------------
+
+def test_each_doc_min_words():
+    """Every doc is substantive, not a stub."""
+    for name in DOC_FILES:
+        text = read(DOCS / name)
+        count = len(text.split())
+        assert count >= 400, f"{name} contains only {count} words; need at least 400"
+
+
+def test_docs_have_titles_and_platforms():
+    """Every doc has an h1 title and covers both Linux and Windows."""
+    for name in DOC_FILES:
+        text = read(DOCS / name)
+        assert re.search(r"^#\s+.+", text, re.MULTILINE), f"{name} is missing an h1 title"
+        assert "Linux" in text, f"{name} does not mention Linux"
+        assert "Windows" in text, f"{name} does not mention Windows"
+        assert re.search(r"```", text), f"{name} contains no copy-paste commands"
+
+
+def test_html_pages_have_required_structure():
+    """Every site page has a title, heading, nav, footer, and Asdale credit."""
+    for name in HTML_FILES:
+        text = read(SITE / name)
+        assert re.search(r"<title>.+</title>", text), f"{name} is missing a <title>"
+        assert re.search(r"<h1", text), f"{name} is missing an <h1>"
+        assert re.search(r"<nav", text), f"{name} is missing a <nav>"
+        assert re.search(r"<footer", text), f"{name} is missing a <footer>"
+        assert "Asdale Dynamics, LLC" in text, f"{name} does not credit Asdale Dynamics, LLC"
+        assert "MIT License" in text, f"{name} does not mention the MIT License"
+
+
+def test_html_tags_balanced():
+    """Opening and closing tags match in every site page."""
+    for name in HTML_FILES:
+        text = read(SITE / name)
+        text = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
+        stack = []
+        for match in TAG_RE.finditer(text):
+            tag = match.group(1).lower()
+            is_closing = match.group(0).startswith("</")
+            if tag in VOID_TAGS:
+                continue
+            if is_closing:
+                if not stack or stack[-1] != tag:
+                    raise AssertionError(
+                        f"Unmatched closing tag </{tag}> in {name}"
+                    )
+                stack.pop()
+            else:
+                stack.append(tag)
+        assert not stack, f"Unclosed tags in {name}: {stack}"
 
 
 if __name__ == "__main__":
