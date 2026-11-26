@@ -63,7 +63,7 @@ pytest
 - README credits Asdale Dynamics, LLC
 - All 4 docs and 4 site HTML files plus stylesheet exist
 - Docs contain 3015 words (>= 3000)
-- Docs, site, and README contain no stubs or placeholder content
+- Docs, site, and README contain no stubs or template content
 - All local links between docs resolve to existing files
 - All relative links in HTML resolve to existing files
 
